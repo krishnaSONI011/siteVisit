@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Complete Work Management</h2>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    <!-- Complete Work Table Card -->
+    <div class="card bg-dark text-white p-4 shadow">
+        <h4 class="mb-3">Completed Tasks / Work History</h4>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Work ID</th>
+                        <th>Site Name</th>
+                        <th>Employee</th>
+                        <th>Details</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for work in completed_works %}
+                    <tr>
+                        <td>{{ work.id }}</td>
+                        <td>{{ work.site_name }}</td>
+                        <td>{{ work.username }}</td>
+                        <td>{{ work.details }}</td>
+                        <td>
+                            <span class="badge bg-success">Completed</span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No completed work found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

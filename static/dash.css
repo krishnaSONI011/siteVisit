@@ -1,0 +1,122 @@
+/* Dashboard Global Setup */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0b1329;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 260px;
+    background-color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px 20px;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-brand h2 {
+    color: #0ea5e9;
+    font-weight: 700;
+    font-size: 26px;
+    margin-bottom: 2px;
+}
+
+.admin-badge {
+    font-size: 11px;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin-top: 35px;
+}
+
+.sidebar-menu li {
+    margin-bottom: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar-menu li a {
+    color: #94a3b8;
+    text-decoration: none;
+    display: block;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-menu li.active {
+    background-color: #0ea5e9;
+}
+
+.sidebar-menu li.active a {
+    color: #ffffff;
+}
+
+.sidebar-menu li:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.sidebar-menu li:hover:not(.active) a {
+    color: #ffffff;
+}
+
+.sidebar-footer {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logout-btn {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+    background-color: #0b1329;
+}
+
+/* Company Item Card Styling */
+.company-card {
+    background: #111e38;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 20px 25px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.company-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.company-actions {
+    display: flex;
+    gap: 10px;
+}

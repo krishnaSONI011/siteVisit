@@ -1,0 +1,20 @@
+[Unit]
+Description=SiteBill Flask app (gunicorn)
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/sitebill
+Environment="PATH=/home/ubuntu/sitebill/venv/bin"
+ExecStart=/home/ubuntu/sitebill/venv/bin/gunicorn \
+    --workers 3 \
+    --bind unix:/home/ubuntu/sitebill/sitebill.sock \
+    --access-logfile - \
+    --error-logfile - \
+    wsgi:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

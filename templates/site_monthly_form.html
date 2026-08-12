@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4" style="max-width: 900px;">
+    <!-- Header with Back Button -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-white mb-1">Fill Data: {{ site[1] }}</h2>
+            <p class="text-light opacity-75 mb-0">Month: <span class="badge bg-info text-dark fs-6">{{ month }}</span></p>
+        </div>
+        <a href="{{ url_for('site_months', site_id=site[0]) }}" class="btn btn-outline-light btn-sm px-4 rounded-pill">
+            ← Back to Months
+        </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card shadow border-0 bg-white rounded-4 p-4">
+        <form method="POST">
+            
+            <!-- SECTION 1: Compliance & Salaries -->
+            <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">1. Compliance & Salaries</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Salary Paid?</label>
+                    <select name="salary_paid" class="form-select">
+                        <option value="No" {% if form_data and form_data[0] == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data and form_data[0] == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Salary Date</label>
+                    <input type="date" name="salary_date" class="form-control" value="{% if form_data and form_data[1] and form_data[1] != 'None' %}{{ form_data[1] }}{% endif %}">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">ESI Paid?</label>
+                    <select name="esi_paid" class="form-select">
+                        <option value="No" {% if form_data and form_data[2] == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data and form_data[2] == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">ESI Date</label>
+                    <input type="date" name="esi_date" class="form-control" value="{% if form_data and form_data[3] and form_data[3] != 'None' %}{{ form_data[3] }}{% endif %}">
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">PF Paid?</label>
+                    <select name="pf_paid" class="form-select">
+                        <option value="No" {% if form_data and form_data[4] == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data and form_data[4] == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">PF Date</label>
+                    <input type="date" name="pf_date" class="form-control" value="{% if form_data and form_data[5] and form_data[5] != 'None' %}{{ form_data[5] }}{% endif %}">
+                </div>
+            </div>
+
+            <!-- SECTION 2: Bill Post & Dispatch Details -->
+            <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">2. Bill Dispatch Details</h5>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Bill Post?</label>
+                    <select name="bill_post" class="form-select">
+                        <option value="No" {% if form_data and form_data[6] == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data and form_data[6] == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Bill Post Date</label>
+                    <input type="date" name="bill_post_date" class="form-control" value="{% if form_data and form_data[7] and form_data[7] != 'None' %}{{ form_data[7] }}{% endif %}">
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Posted From (Name/Location)</label>
+                    <input type="text" name="posted_name" class="form-control" placeholder="e.g. Delhi Branch / Office" value="{% if form_data and form_data[8] and form_data[8] != 'None' %}{{ form_data[8] }}{% endif %}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Tracking ID / Courier Slip No.</label>
+                    <input type="text" name="tracking_id" class="form-control" placeholder="e.g. TRK123456789" value="{% if form_data and form_data[9] and form_data[9] != 'None' %}{{ form_data[9] }}{% endif %}">
+                </div>
+            </div>
+
+            <!-- SECTION 3: Payment Status -->
+            <h5 class="text-primary fw-bold mb-3 border-bottom pb-2">3. Payment Status</h5>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Payment Received?</label>
+                    <select name="payment_received" class="form-select">
+                        <option value="No" {% if form_data and form_data[10] == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data and form_data[10] == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold text-secondary">Payment Received Date</label>
+                    <input type="date" name="payment_received_date" class="form-control" value="{% if form_data and form_data[11] and form_data[11] != 'None' %}{{ form_data[11] }}{% endif %}">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-success py-3 fw-bold fs-5 shadow-sm rounded-3">Submit Monthly Data</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const today = new Date().toISOString().split('T')[0];
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        
+        dateInputs.forEach(input => {
+            if (!input.value || input.value === '1900-01-01') {
+                input.value = today;
+            }
+        });
+    });
+</script>
+{% endblock %}

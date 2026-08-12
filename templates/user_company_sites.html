@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Company Sites - SiteBill</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0b1329; color: #fff; }
+        .sidebar { width: 250px; height: 100vh; background: #111e38; position: fixed; padding: 20px; }
+        .main-content { margin-left: 270px; padding: 40px; }
+        .card-custom { background: #111e38; border: 1px solid rgba(255,255,255,0.1); color: #fff; margin-bottom: 20px; }
+        .btn-custom { background-color: #0dcaf0; color: #000; font-weight: bold; }
+        .nav-link { color: #fff; margin-bottom: 10px; display: block; text-decoration: none; }
+        .nav-link:hover { color: #0dcaf0; }
+        .site-dates { color: #cbd5e0 !important; } /* Dates ko clearly visible banane ke liye */
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3 class="text-info fw-bold mb-4">SiteBill <span class="fs-6 text-white">USER</span></h3>
+        <a href="{{ url_for('user_dashboard') }}" class="nav-link">📁 Companies & Sites</a>
+        <div style="position: absolute; bottom: 20px; width: 80%;">
+            <a href="{{ url_for('login') }}" class="btn btn-danger w-100">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>{{ company[1] }} - Sites List</h2>
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+        <p class="text-secondary mb-4">Neeche di gayi sites me se kisi par bhi click karke monthly forms fill karein.</p>
+
+        <div class="row">
+            {% if sites %}
+                {% for site in sites %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card card-custom p-3 shadow">
+                            <h4 class="text-info mb-3">{{ site[1] }}</h4>
+                            <p class="site-dates mb-1"><strong>Start Date:</strong> {{ site[2] }}</p>
+                            <p class="site-dates mb-3"><strong>End Date:</strong> {{ site[3] }}</p>
+                            
+                            <!-- Mahine select karne ka button -->
+                            <a href="{{ url_for('site_months', site_id=site[0]) }}" class="btn btn-info btn-sm w-100">
+                                Fill Form (Select Month)
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-warning">No site has been added to this company yet.</div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

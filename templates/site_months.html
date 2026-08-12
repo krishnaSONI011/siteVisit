@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Month - SiteBill</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0b1329; color: #fff; }
+        .main-content { padding: 40px; }
+        .card-custom { background: #111e38; border: 1px solid rgba(255,255,255,0.1); color: #fff; }
+        .btn-custom { background-color: #0dcaf0; color: #000; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container main-content">
+        <h2 class="mb-3">Select Month for Site: <span class="text-info">{{ site[1] if site else '' }}</span></h2>
+        
+        <!-- Back Button -->
+        <a href="{{ url_for('company_sites', company_id=company_id) }}" class="btn btn-secondary btn-sm mb-4">
+            ← Back to Sites
+        </a>
+
+        <!-- Months Grid -->
+        <div class="row">
+            {% if months %}
+                {% for month in months %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card card-custom p-3 shadow">
+                            <h5 class="text-info">{{ month }}</h5>
+                            <!-- Yahan 'm' ki jagah 'month' kar diya hai -->
+                            <a href="{{ url_for('monthly_form', site_id=site[0], month=month) }}" class="btn btn-primary mt-2">Fill Form</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-warning">No months available.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
